@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payday — Paycheck Bill Tracker</title>
+  <meta
+    name="description"
+    content="Not another budgeting app. Payday is a 100% on-device bill tracker tied to your paychecks. Automatically detects bills and paid receipts from email—no bank logins, no manual monthly upkeep, no ads."
+  />
+  <meta property="og:title" content="Payday — Paycheck Bill Tracker" />
+  <meta
+    property="og:description"
+    content="What's due? Do I have to pay it now? Did I pay it? Payday automatically reads bill emails on-device and maps every bill to the paycheck that pays it."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css?v=c3c400c" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Payday icon" width="34" height="34" />
+        <span>Payday</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#why">Why Payday</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#about">Our Story</a>
+        <a href="setup">Setup Guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="#download">Get Payday</a>
+        <button
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >☰</button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-links">
+        <a href="#why">Why Payday</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#about">Our Story</a>
+        <a href="setup">Setup Guide</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download / Play Store Beta</a>
+        <button type="button" data-open-contact="general">Contact</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Paycheck-first bill tracker — not another budgeting app
+          </div>
+          <h1>Know which paycheck pays which bill—automatically.</h1>
+          <p class="hero-sub">
+            <strong>Payday</strong> isn't a budgeting app full of spending categories and pie charts. It's a focused
+            bill tracker tied to your paydays: it automatically reads statement emails and payment receipts
+            <strong>directly on your device</strong>, groups bills under the paycheck that funds them, and opens your
+            banking app to pay in one tap.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#download">Join Play Store Beta</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/ajaydhavane/payday/releases/latest"
+              data-release-download
+            >
+              Download for Android (APK)
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="hero-note-pill">Currently available on Android (US &amp; Canada)</span>
+            <span>·</span>
+            <span>No accounts, no bank logins, no ads</span>
+          </div>
+        </div>
+
+        <!-- Hero Phone Stage (Real Android Screenshot) -->
+        <div class="phone-stage">
+          <div class="phone-frame phone-frame-hero" aria-label="Payday Android app preview">
+            <!-- Real Android App Screenshot (auto-swaps Light / OLED Dark) -->
+            <button
+              type="button"
+              class="phone-screen-shot"
+              data-lightbox-trigger
+              data-lightbox-title="Payday Home — Paycheck View"
+              data-lightbox-caption="See what's left to pay from this paycheck, what's already paid, and what's coming on the next paycheck."
+              data-light-src="assets/screenshots/home-payday-light.webp"
+              data-dark-src="assets/screenshots/home-payday-dark.webp"
+              aria-label="Inspect full-size Payday Home screenshot"
+            >
+              <img
+                class="shot-img shot-light"
+                src="assets/screenshots/home-payday-light.webp"
+                alt="Payday Android Home screen in Light mode showing bills grouped under This Paycheck and Next Paycheck"
+                width="540"
+                height="1205"
+                fetchpriority="high"
+              />
+              <img
+                class="shot-img shot-dark"
+                src="assets/screenshots/home-payday-dark.webp"
+                alt="Payday Android Home screen in OLED Dark mode showing bills grouped under This Paycheck and Next Paycheck"
+                width="540"
+                height="1205"
+                fetchpriority="high"
+              />
+            </button>
+          </div>
+
+          <div class="phone-hint">
+            Real Android app screenshot — tap to zoom, or toggle Light / OLED Dark mode in the header.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <span class="trust-item"><span class="trust-check">✓</span> Automatic Bill Detection</span>
+        <span class="trust-item"><span class="trust-check">✓</span> Grouped by Paycheck</span>
+        <span class="trust-item"><span class="trust-check">✓</span> 100% On-Device</span>
+        <span class="trust-item"><span class="trust-check">✓</span> No Bank Logins</span>
+        <span class="trust-item"><span class="trust-check">✓</span> Zero Ads or Trackers</span>
+      </div>
+    </div>
+
+    <!-- 3 Questions Payday Answers -->
+    <section class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">One Focused Job</div>
+          <h2>Three questions every payday. Answered in seconds.</h2>
+          <p class="section-lead">
+            Payday doesn't try to police your coffee spending or categorize every grocery trip. It exists for the exact
+            moment your paycheck hits.
+          </p>
+        </div>
+
+        <div class="triad-grid">
+          <div class="triad-card">
+            <h3 class="triad-q">1. What's due?</h3>
+            <p>
+              Credit card statements, utility bills, and fixed obligations like rent—automatically pulled from your
+              email into one calm checklist with exact amounts and due dates.
+            </p>
+          </div>
+          <div class="triad-card">
+            <h3 class="triad-q">2. Do I have to pay it now?</h3>
+            <p>
+              Every bill is grouped under <strong>This Paycheck</strong> or <strong>Next Paycheck</strong> based on
+              your real pay schedule, so you know what needs money today and what can wait.
+            </p>
+          </div>
+          <div class="triad-card">
+            <h3 class="triad-q">3. Did I pay it?</h3>
+            <p>
+              Payment confirmation emails are matched automatically to mark bills paid—or tap once to check them off.
+              No more double-checking bank portals to be sure.
+            </p>
+          </div>
+        </div>
+
+        <div class="not-budget-banner">
+          <strong>Not a budgeting app:</strong> No spending envelopes, no transaction categorization, no guilt-tripping
+          pie charts. Just your bills, tied to your paychecks.
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Payday (3-Way Comparison) -->
+    <section id="why" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Why Payday</div>
+          <h2>Automatic like the big apps. Private like the simple ones.</h2>
+          <p class="section-lead">
+            Other apps force an awkward trade-off: hand over your bank logins to a cloud budgeting app, or type in every
+            bill by hand every single month. Payday sits in the sweet spot.
+          </p>
+        </div>
+
+        <div class="compare-grid-3">
+          <div class="card">
+            <span class="card-badge muted">All-in-One Budgeting Apps</span>
+            <h3>Bloated &amp; Bank-Linked</h3>
+            <p>Built around monthly budgets, cloud sync, and upsells.</p>
+            <ul class="check-list">
+              <li><span class="mark-bad">✕</span> Requires creating an account and handing over bank logins (Plaid).</li>
+              <li><span class="mark-bad">✕</span> Buries due dates inside monthly spending charts and categories.</li>
+              <li><span class="mark-bad">✕</span> Constant subscription upsells, ads, or loan offers.</li>
+              <li><span class="mark-bad">✕</span> Your financial history lives on someone else's servers.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-badge muted">Free Bill &amp; Payday Apps</span>
+            <h3>Private, But 100% Manual</h3>
+            <p>Simple checklists that quickly fall out of date.</p>
+            <ul class="check-list">
+              <li><span class="mark-bad">✕</span> <strong>No automatic bill detection</strong>—you have to add every bill manually.</li>
+              <li><span class="mark-bad">✕</span> Must manually update changing credit card &amp; utility balances every month.</li>
+              <li><span class="mark-bad">✕</span> Forget to mark one bill paid and you stop trusting the list.</li>
+              <li><span class="mark-warn">!</span> Often funded by banner ads or paywalls for basic reminders.</li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <span class="card-badge">Payday</span>
+            <h3>Automatic &amp; On-Device</h3>
+            <p>Auto-detected from email, grouped by paycheck, zero cloud.</p>
+            <ul class="check-list">
+              <li><span class="mark-good">✓</span> <strong>Automatic bill &amp; receipt detection</strong> directly from your statement emails.</li>
+              <li><span class="mark-good">✓</span> Groups every bill under the exact paycheck that funds it (plus fixed bills like rent).</li>
+              <li><span class="mark-good">✓</span> Tap <strong>Pay</strong> to open Chase, Amex, Capital One, or your utility app directly.</li>
+              <li><span class="mark-good">✓</span> 100% on-device: zero bank logins, zero accounts, zero ads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">How It Works</div>
+          <h2>From messy inbox to clear payday plan in 3 steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Connect your email (read-only)</h3>
+            <p>
+              Sign in directly with Outlook/Hotmail, connect Gmail, Yahoo, iCloud, Fastmail, or custom IMAP with an
+              App Password—or forward only bill emails to a dedicated <strong>Bills-Only Gmail</strong>.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Set your pay schedule</h3>
+            <p>
+              Choose <strong>Weekly</strong>, <strong>Every 2 Weeks</strong>, <strong>Twice a Month</strong>, or
+              <strong>Monthly</strong> paydays. Payday automatically maps each due date to the right paycheck window.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Auto-discover bills &amp; pay in 1 tap</h3>
+            <p>
+              Scan your inbox to pull statement balances, due dates, and payment receipts. Add fixed bills like rent or
+              car loans, then tap <strong>Pay</strong> to launch your banking app directly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Features</div>
+          <h2>Everything you need on payday, nothing you don't</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">📅</div>
+            <h3>Paycheck Bucketing</h3>
+            <p>
+              See exactly how much of <em>this</em> paycheck is spoken for and what's coming on the next one—with
+              automatic weekend-to-Friday payday adjustments.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">✨</div>
+            <h3>Smart Parsing &amp; Learning</h3>
+            <p>
+              Extracts statement balances, due dates, and paid receipts on-device. If a local utility isn't recognized,
+              type the amount once and Payday learns the pattern for future months (with optional on-device Gemini Nano
+              refinement on supported devices).
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">🏦</div>
+            <h3>Direct Banking App Pay</h3>
+            <p>
+              Tapping <strong>Pay</strong> launches the issuer's verified app link or banking app directly—no broken
+              browser redirects.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">🔔</div>
+            <h3>Smart Payday Alerts</h3>
+            <p>
+              Background sync every 6 hours with a clean payday morning summary, due-soon reminders, and new-statement
+              alerts—deduplicated so you never get spammed.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">🤝</div>
+            <h3>E2E-Encrypted Partner Sharing</h3>
+            <p>
+              Optionally share a read-only dashboard with your spouse or partner via QR code. Encrypted with AES-256-GCM
+              before leaving your phone—no email setup needed on their device.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3>Biometric Lock &amp; Local Backups</h3>
+            <p>
+              Protect your dashboard with fingerprint/face unlock (hiding sensitive data in app switchers) and export
+              encrypted local backups whenever you switch phones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section id="screenshots" class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Inside the App</div>
+          <h2>Clean, calm design built for clarity</h2>
+          <p class="section-lead">
+            Thoughtful Light and true-black OLED Dark themes—toggle the theme in the header to preview both, or tap any
+            screen to inspect it up close.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="Paycheck &amp; Month Views"
+                data-lightbox-caption="Swipe between paycheck windows and a full monthly overview—complete with automatic paid receipt matching."
+                data-light-src="assets/screenshots/home-month-light.webp"
+                data-dark-src="assets/screenshots/home-month-dark.webp"
+                aria-label="Zoom Paycheck and Month Views screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-light"
+                    src="assets/screenshots/home-month-light.webp"
+                    alt="Payday Month View in Light mode showing all 11 bills caught up with Paid, Paid auto, and Paid manual statuses"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                  <img
+                    class="shot-img shot-dark"
+                    src="assets/screenshots/home-month-dark.webp"
+                    alt="Payday Month View in OLED Dark mode showing all 11 bills caught up"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>Paycheck &amp; Month Views</h3>
+              <p>Swipe between paycheck windows and a full monthly summary—with automatic receipt matching for paid bills.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="Automatic Inbox Discovery"
+                data-lightbox-caption="Scan your inbox once to find recurring credit cards, utilities, and subscriptions—just review and tap Add."
+                data-light-src="assets/screenshots/discover-light.webp"
+                data-dark-src="assets/screenshots/discover-light.webp"
+                aria-label="Zoom Automatic Inbox Discovery screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-single"
+                    src="assets/screenshots/discover-light.webp"
+                    alt="Payday Discover Bills from Inbox screen showing auto-detected statement balances and one-tap Add"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>Automatic Email Discovery</h3>
+              <p>Scan your inbox once to find recurring credit cards, utilities, and subscriptions—just tap Add to track.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="One-Tap Pay &amp; Partial Payments"
+                data-lightbox-caption="Open your banking app directly, mark bills paid, or record partial payments—with paycheck window details right below."
+                data-light-src="assets/screenshots/bill-detail-light.webp"
+                data-dark-src="assets/screenshots/bill-detail-dark.webp"
+                aria-label="Zoom Bill Detail Sheet screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-light"
+                    src="assets/screenshots/bill-detail-light.webp"
+                    alt="Payday Bill Detail sheet in Light mode showing Capital One remaining balance, Pay Capital One, Mark as Paid, and partial payment actions"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                  <img
+                    class="shot-img shot-dark"
+                    src="assets/screenshots/bill-detail-dark.webp"
+                    alt="Payday Bill Detail sheet in OLED Dark mode showing Capital One remaining balance and direct Pay action"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>One-Tap Banking App Pay</h3>
+              <p>Launch your issuer's banking app directly, mark bills paid, or record partial payments without leaving the checklist.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="Variable &amp; Fixed Bills Together"
+                data-lightbox-caption="Keep email-synced credit cards and utilities organized right alongside fixed obligations like car loans, rent, and HOA."
+                data-light-src="assets/screenshots/bills-light.webp"
+                data-dark-src="assets/screenshots/bills-dark.webp"
+                aria-label="Zoom Tracked Bills list screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-light"
+                    src="assets/screenshots/bills-light.webp"
+                    alt="Payday Bills tab in Light mode listing tracked credit cards, autopay bills, car loan, and HOA"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                  <img
+                    class="shot-img shot-dark"
+                    src="assets/screenshots/bills-dark.webp"
+                    alt="Payday Bills tab in OLED Dark mode listing tracked credit cards, autopay bills, car loan, and HOA"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>Variable &amp; Fixed Bills Together</h3>
+              <p>Track auto-synced credit cards and utilities right alongside fixed obligations like rent, car loans, and HOA.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="Flexible, Private Email Setup"
+                data-lightbox-caption="Connect Gmail, Outlook, Yahoo, iCloud, Fastmail, or custom IMAP in read-only mode—or forward only bills to a free Bills-Only Gmail."
+                data-light-src="assets/screenshots/email-connect-light.webp"
+                data-dark-src="assets/screenshots/email-connect-light.webp"
+                aria-label="Zoom Email Account Setup screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-single"
+                    src="assets/screenshots/email-connect-light.webp"
+                    alt="Payday Add Email Account screen showing the bills-only Gmail privacy tip and provider selector"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>Flexible, Private Email Setup</h3>
+              <p>Connect directly in read-only mode, or forward only bill emails into a free Bills-Only Gmail so personal mail stays off-limits.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-stage">
+              <button
+                type="button"
+                class="showcase-phone"
+                data-lightbox-trigger
+                data-lightbox-title="Read-Only Household Sharing"
+                data-lightbox-caption="Let your partner see what's due and what's paid on their own phone via an AES-256-GCM end-to-end encrypted QR code."
+                data-light-src="assets/screenshots/sharing-light.webp"
+                data-dark-src="assets/screenshots/sharing-dark.webp"
+                aria-label="Zoom Household Sharing screenshot"
+              >
+                <span class="phone-screen-shot">
+                  <img
+                    class="shot-img shot-light"
+                    src="assets/screenshots/sharing-light.webp"
+                    alt="Payday Sharing settings in Light mode showing End-to-End Encrypted read-only dashboard sharing and QR code button"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                  <img
+                    class="shot-img shot-dark"
+                    src="assets/screenshots/sharing-dark.webp"
+                    alt="Payday Sharing settings in OLED Dark mode showing End-to-End Encrypted read-only dashboard sharing"
+                    width="540"
+                    height="1205"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <h3>Read-Only Household Sharing</h3>
+              <p>Let your partner see what's due and what's paid on their own phone with a 1-tap revocable, end-to-end encrypted QR code.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Security Architecture -->
+    <section id="privacy" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Privacy First</div>
+          <h2>Your email never touches a Payday server</h2>
+          <p class="section-lead">
+            Most bill-tracking apps route your email or bank credentials through their cloud. Payday connects directly
+            from your phone to your mail provider—full stop.
+          </p>
+        </div>
+
+        <div class="privacy-flow">
+          <div class="flow-node">
+            <strong>Your Phone</strong>
+            <span>Local SQLite DB + Hardware-Backed Keystore (AES-256-GCM)</span>
+          </div>
+          <div class="flow-arrow">Direct TLS · Read-Only ↔</div>
+          <div class="flow-node">
+            <strong>Your Email Provider</strong>
+            <span>Outlook, Gmail, Yahoo, iCloud, Fastmail, or Custom IMAP</span>
+          </div>
+        </div>
+
+        <div class="privacy-points">
+          <div class="card">
+            <h3>Hardware-Backed Encryption</h3>
+            <p>
+              Your App Password or OAuth token is encrypted with AES-256-GCM backed by your device's hardware Keystore
+              and never leaves your phone.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Read-Only Mailbox Access</h3>
+            <p>
+              Payday opens your mailbox read-only. It never marks unread messages as read, never deletes emails, and
+              never sends mail.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Keep Your Main Inbox Off-Limits</h3>
+            <p>
+              Hesitant to use an App Password on your primary email? Forward only bill statements to a free
+              <strong>Bills-Only Gmail</strong>—or keep them neatly labeled. See our
+              <a href="setup#forwarding">3-minute forwarding guide</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Behind Payday (About Us) -->
+    <section id="about" class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Behind Payday</div>
+          <h2>Built by two people, with care</h2>
+        </div>
+
+        <div class="story-card">
+          <p class="story-lead">
+            Hi, I'm <strong>Ajay</strong>, a software engineer, and I built Payday together with my wife,
+            <strong>Disha</strong> 💜, a UI/UX designer.
+          </p>
+          <p>
+            Payday started as a way to solve a problem I kept running into every single paycheck:
+            <em>"What do I need to pay from this paycheck, and do I have enough left over?"</em> Every app I tried
+            either asked for my bank logins and buried me in budgeting charts, or forced me to type in and update every
+            bill by hand.
+          </p>
+          <p>
+            So I set out to build the focused tool I wished existed, and Disha helped shape the UI and UX. It's just
+            the two of us behind the scenes—no investors, no ads, and no hidden business model. I built Payday because
+            I needed it myself, and I hope it helps you too.
+          </p>
+
+          <div class="story-sig">
+            <div class="story-avatars" aria-hidden="true">
+              <span class="story-avatar">A</span>
+              <span class="story-avatar story-avatar-alt">D</span>
+            </div>
+            <div>
+              <div class="story-names">Ajay &amp; Disha</div>
+              <div class="story-roles">Ajay · Engineering &nbsp;·&nbsp; Disha · UI &amp; UX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Google Play Closed Beta -->
+    <section id="download" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Get Payday</div>
+          <h2>Install on Android — Play Store Beta or Direct APK</h2>
+          <p class="section-lead">
+            Payday is in Google Play closed testing before its public Play Store launch. Joining takes 30 seconds and
+            gets you automatic Play Store updates.
+          </p>
+        </div>
+
+        <div class="download-box">
+          <div class="beta-hero">
+            <div>
+              <div class="beta-pill">Google Play Closed Beta · Testers Wanted</div>
+              <h3>Join the Google Play Beta in 2 quick steps</h3>
+              <p>
+                Use the same Google account you use on Google Play. Once you join the tester group, the Play Store
+                install link unlocks immediately (currently available in the US &amp; Canada).
+              </p>
+            </div>
+
+            <div class="beta-steps">
+              <div class="beta-step">
+                <div>
+                  <div class="beta-step-num">Step 1</div>
+                  <strong>Join Tester Group</strong>
+                  <span>Grants your Google account immediate access to the Play Store closed test.</span>
+                </div>
+                <a
+                  class="btn btn-white btn-sm"
+                  href="https://groups.google.com/g/paydayapp-beta-testers"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Join Google Group ↗
+                </a>
+              </div>
+
+              <div class="beta-step">
+                <div>
+                  <div class="beta-step-num">Step 2</div>
+                  <strong>Install on Google Play</strong>
+                  <span>Open Payday on Google Play to install and receive automatic updates.</span>
+                </div>
+                <a
+                  class="btn btn-ghost btn-sm"
+                  href="https://play.google.com/store/apps/details?id=dev.ajaydhavane.payday"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open Play Store ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="beta-alt-note">
+              <span>Prefer not to join a Google Group?</span>
+              <button type="button" data-open-contact="beta">Send your Google Play email instead</button>
+            </div>
+          </div>
+
+          <div class="apk-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 12px;">Direct Android Download</div>
+              <h3>Prefer a direct APK?</h3>
+              <p>
+                Download the signed release APK straight from GitHub Releases—no Google Play required. Works great
+                with Obtainium for automatic updates.
+              </p>
+            </div>
+
+            <div class="apk-meta">
+              <div><strong>Latest release:</strong> <span data-release-version>Latest</span></div>
+              <div><strong>Platform:</strong> Android (APK)</div>
+              <div><strong>Regions:</strong> US &amp; Canada (English billers)</div>
+            </div>
+
+            <div class="hero-ctas" style="margin-bottom: 0;">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/ajaydhavane/payday/releases/latest"
+                data-release-download
+              >
+                Download Android APK
+              </a>
+              <a class="btn btn-secondary" href="setup">Setup Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How is Payday different from a budgeting app or free bill reminder app?</summary>
+            <p>
+              Unlike budgeting apps (which focus on spending categories and require Plaid bank logins), Payday only
+              tracks your bills against your paychecks. And unlike free bill reminder apps that force you to enter and
+              update every bill manually each month, Payday automatically reads statement balances, due dates, and paid
+              receipts directly from your email on-device.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Gmail use an App Password instead of "Sign in with Google"?</summary>
+            <p>
+              Google requires an expensive annual third-party security audit for indie apps using Gmail OAuth scopes.
+              Using Google's official App Passwords lets Payday stay 100% on-device and free of cloud servers while
+              connecting directly to Gmail in read-only mode. You can revoke the App Password anytime, or forward only
+              bill emails to a free <a href="setup#forwarding">Bills-Only Gmail</a>. (Outlook &amp; Hotmail already
+              support direct Microsoft Sign-In.)
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Payday work with fixed bills that don't send statement emails (like rent)?</summary>
+            <p>
+              Yes. You can add any fixed recurring bill—such as rent, mortgage, HOA, or a car payment—with its due day
+              and amount, and Payday assigns it to the right paycheck alongside your email-tracked bills.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Payday really free of ads and tracking?</summary>
+            <p>
+              Yes. Payday has zero ad SDKs, zero analytics trackers, and zero data brokers. You can read the full
+              details in our <a href="privacy">Privacy Policy</a>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does household sharing work if the app is 100% on-device?</summary>
+            <p>
+              Household sharing is completely optional and off by default. If you turn it on, your phone encrypts only
+              a sanitized summary of your dashboard (no email credentials, no raw emails, no payment URLs) using
+              AES-256-GCM before uploading opaque ciphertext so your partner's Payday app can decrypt and view it. You
+              can revoke and delete the snapshot in one tap anytime.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which countries and languages are supported?</summary>
+            <p>
+              Payday is currently built for the <strong>United States and Canada</strong>. Automatic email detection
+              assumes English-language statement and receipt emails and is tuned around US and Canadian providers, and
+              the Google Play closed beta is currently targeted to those regions. Fixed bills you add manually work
+              anywhere—and if you'd like to see support expanded to your country or billers, feel free to
+              <a href="#contact" data-open-contact="general">reach out via the contact form</a>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span class="tnum">2026</span> Payday · Built independently with care.</div>
+      <div class="footer-links">
+        <a href="setup">Setup Guide</a>
+        <a href="privacy">Privacy Policy</a>
+        <a href="https://github.com/ajaydhavane/payday/releases">GitHub Releases</a>
+        <button type="button" data-open-contact="general">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact / Beta Request Modal -->
+  <div
+    id="contact-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="contact-modal-title">Get in touch</h3>
+          <p id="contact-modal-sub">Questions, missing billers, feedback, or Play Store Beta access.</p>
+        </div>
+        <button id="contact-modal-close" class="modal-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+
+      <form id="contact-form">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <div class="form-group">
+          <label for="contact-topic">Topic</label>
+          <select id="contact-topic" name="topic" class="form-select">
+            <option value="General Question / Feedback">General question or feedback</option>
+            <option value="Play Store Closed Beta Invite">Request Play Store Beta invite</option>
+            <option value="Bug Report / Missing Biller">Bug report or missing biller</option>
+            <option value="Privacy Inquiry">Privacy inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email">Your Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            class="form-textarea"
+            placeholder="Tell us what's on your mind..."
+            required
+          ></textarea>
+        </div>
+
+        <button id="contact-submit" type="submit" class="btn btn-primary" style="width: 100%;">
+          Send Message
+        </button>
+
+        <div id="contact-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="modal-footer-email">
+        <span>Or email directly: <code>paydayapp.support@gmail.com</code></span>
+        <button type="button" class="copy-email-btn" data-copy-text="paydayapp.support@gmail.com">Copy email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Zoom Lightbox -->
+  <div
+    id="screenshot-lightbox"
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous screenshot">‹</button>
+      <div class="lightbox-stage">
+        <div class="lightbox-phone">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <div class="lightbox-meta">
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption"></p>
+          <span class="lightbox-counter tnum" id="lightbox-counter"></span>
+        </div>
+      </div>
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=c3c400c" defer></script>
+</body>
+</html>

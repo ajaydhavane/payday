@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install &amp; Email Setup Guide — Payday</title>
+  <meta
+    name="description"
+    content="Step-by-step guide to installing Payday on Android and connecting Outlook, Gmail, Yahoo, iCloud, Fastmail, or a Bills-Only Gmail."
+  />
+  <meta property="og:title" content="Install &amp; Email Setup Guide — Payday" />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css?v=c3c400c" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="Payday icon" width="34" height="34" />
+        <span>Payday</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./#why">Why Payday</a>
+        <a href="./#features">Features</a>
+        <a href="./#privacy">Privacy</a>
+        <a href="./#about">Our Story</a>
+        <a href="setup" class="active" aria-current="page">Setup Guide</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="./#download">Get Payday</a>
+        <button
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >☰</button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-links">
+        <a href="./#why">Why Payday</a>
+        <a href="./#features">Features</a>
+        <a href="./#privacy">Privacy</a>
+        <a href="./#about">Our Story</a>
+        <a href="setup" class="active" aria-current="page">Setup Guide</a>
+        <a href="./#faq">FAQ</a>
+        <a href="./#download">Download / Play Store Beta</a>
+        <button type="button" data-open-contact="general">Contact</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="container">
+        <div class="section-kicker">Setup Guide</div>
+        <h1>Install &amp; Connect Your Email in Minutes</h1>
+        <p class="section-lead">
+          Everything runs locally on your phone. Payday connects read-only and stores credentials
+          in your device's hardware-backed Keystore.
+        </p>
+      </div>
+    </section>
+
+    <article class="doc-content">
+      <h2>Step 1: Install Payday on Android</h2>
+
+      <h3>Option A: Google Play Closed Beta (Recommended)</h3>
+      <ol class="step-list">
+        <li>
+          Join the <a href="https://groups.google.com/g/paydayapp-beta-testers" target="_blank" rel="noopener">Payday Beta Testers Google Group</a>
+          using the same Google account you use on Google Play.
+        </li>
+        <li>
+          Open <a href="https://play.google.com/store/apps/details?id=dev.ajaydhavane.payday" target="_blank" rel="noopener">Payday on Google Play</a>
+          and tap <strong>Install</strong>. You'll receive automatic Play Store updates.
+        </li>
+      </ol>
+
+      <h3>Option B: Direct Android APK Install</h3>
+      <ol class="step-list">
+        <li>
+          Download the latest <code>payday-vX.Y.Z.apk</code> from
+          <a href="https://github.com/ajaydhavane/payday/releases/latest" data-release-download>GitHub Releases</a>
+          (<span data-release-version>latest release</span>).
+        </li>
+        <li>Open the downloaded file on your Android phone and allow installing from your browser or Files app if prompted.</li>
+        <li>Payday will notify you inside the app whenever a new version is published.</li>
+      </ol>
+
+      <h3>Option C: Automatic APK Updates with Obtainium</h3>
+      <ol class="step-list">
+        <li>Install <a href="https://github.com/ImranR98/Obtainium/releases" target="_blank" rel="noopener">Obtainium</a> on your phone.</li>
+        <li>Tap <strong>Add App</strong>, paste <code>https://github.com/ajaydhavane/payday</code>, and tap <strong>Add</strong>.</li>
+        <li>Obtainium will track new releases and let you update with one tap.</li>
+      </ol>
+
+      <h2>Step 2: Connect Your Email</h2>
+      <p>Choose your email provider below for exact steps. You can also connect multiple accounts or switch anytime.</p>
+
+      <div data-tab-group="providers">
+        <div class="tabs" role="tablist" aria-label="Email provider setup guides">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab-target="outlook">Outlook / Hotmail</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="gmail">Gmail</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="yahoo">Yahoo / AOL</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="icloud">iCloud</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="fastmail">Fastmail</button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="outlook" role="tabpanel">
+          <h3>Outlook / Hotmail (Direct Microsoft Sign-In)</h3>
+          <ol class="step-list">
+            <li>Open Payday and select <strong>Outlook / Hotmail</strong>.</li>
+            <li>Tap <strong>Sign in with Microsoft</strong> and grant read-only mail access.</li>
+            <li>No App Password required—Payday connects directly via Microsoft OAuth.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="gmail" role="tabpanel">
+          <h3>Gmail (60-Second App Password)</h3>
+          <ol class="step-list">
+            <li>Ensure <strong>2-Step Verification</strong> is turned on in your <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener">Google Account Security settings</a>.</li>
+            <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Google App Passwords</a> (Payday also has a direct button to open this page).</li>
+            <li>Enter <code>Payday</code> as the app name and tap <strong>Create</strong>.</li>
+            <li>Copy the 16-character code, paste it into Payday, and tap <strong>Test &amp; Save Connection</strong>.</li>
+          </ol>
+          <p><strong>Privacy tip:</strong> Hesitant to create an App Password on your main Gmail? See the <strong>Bills-Only Gmail</strong> tip below.</p>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="yahoo" role="tabpanel">
+          <h3>Yahoo / AOL (App Password)</h3>
+          <ol class="step-list">
+            <li>Open your <a href="https://login.yahoo.com/myaccount/security" target="_blank" rel="noopener">Yahoo Account Security</a> page and enable 2-Step Verification.</li>
+            <li>Under <strong>External connections / Other apps</strong>, tap <strong>Generate app password</strong>.</li>
+            <li>Enter <code>Payday</code>, generate the password, and paste it into Payday.</li>
+          </ol>
+          <p>Note: Free Yahoo accounts don't support auto-forwarding, so connecting directly with an App Password is the recommended path.</p>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="icloud" role="tabpanel">
+          <h3>iCloud Mail (App-Specific Password)</h3>
+          <ol class="step-list">
+            <li>Sign in at <a href="https://account.apple.com/account/manage" target="_blank" rel="noopener">account.apple.com</a> (Two-Factor Authentication must be enabled).</li>
+            <li>Go to <strong>Sign-In and Security → App-Specific Passwords</strong>.</li>
+            <li>Tap <strong>+</strong>, name it <code>Payday</code>, and paste the generated password into Payday with your <code>@icloud.com</code> or <code>@me.com</code> address.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="fastmail" role="tabpanel">
+          <h3>Fastmail (App Password)</h3>
+          <ol class="step-list">
+            <li>Open <a href="https://app.fastmail.com/settings/security" target="_blank" rel="noopener">Fastmail Settings → Privacy &amp; Security → Integrations / Third-party apps</a>.</li>
+            <li>Create a new app password named <code>Payday</code> with IMAP access.</li>
+            <li>Paste the password into Payday and tap <strong>Test &amp; Save Connection</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 id="forwarding">Privacy &amp; Organization Tips</h2>
+
+      <h3>Tip 1: Use a Separate "Bills-Only Gmail" (Best for Privacy)</h3>
+      <div class="callout">
+        <strong>Not comfortable using an App Password on your primary email?</strong> Create a free secondary Gmail
+        just for bills (e.g. <code>yourname.bills@gmail.com</code>), connect <em>only</em> that account to Payday, and
+        auto-forward only bill statements to it. Your personal inbox stays 100% untouched.
+      </div>
+      <ol class="step-list">
+        <li>Create a free Gmail account dedicated to bills and connect it to Payday using a Gmail App Password.</li>
+        <li>In your primary Gmail on the web, go to <strong>Settings → See all settings → Forwarding and POP/IMAP → Add a forwarding address</strong> and verify your bills-only address (keep global forwarding disabled so personal mail stays private).</li>
+        <li>Open <strong>Settings → Filters and Blocked Addresses → Create a new filter</strong>.</li>
+        <li>In the <strong>From</strong> field, list your biller domains separated by <code>OR</code> (for example: <code>chase.com OR americanexpress.com OR coned.com OR comcast.net</code>).</li>
+        <li>Check <strong>Forward it to:</strong> your bills-only Gmail and save. Payday will only ever see the bills you choose to forward.</li>
+      </ol>
+
+      <h3>Tip 2: Keep Bill Emails in a Separate Label / Folder (Gmail &amp; Outlook)</h3>
+      <p>
+        If you connect your primary <strong>Gmail</strong> or <strong>Outlook</strong> directly and just want a cleaner
+        inbox, you can set up a filter/rule that labels bill emails (e.g. <code>Bills</code>) and skips the inbox.
+        Payday searches Gmail's <em>All Mail</em> and Outlook's full message store, so it still finds your statements
+        automatically.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Note for Yahoo, iCloud, Fastmail, and Custom IMAP:</strong> Keep bill emails in your
+        <strong>Inbox</strong> (rather than moving them into a subfolder), since standard IMAP sync reads
+        <code>INBOX</code> unless your provider exposes an <em>All Mail</em> folder. Also note that folders organize
+        your inbox—if you want strict security isolation, use Tip 1 (a separate Bills-Only account).
+      </div>
+
+      <details class="faq-item" style="margin-top: 20px;">
+        <summary>Power User Tip (Optional): Auto-delete old emails in your Bills-Only Gmail</summary>
+        <p>
+          <strong>Completely optional:</strong> You never <em>need</em> to delete old emails—Payday automatically
+          ignores older mail (syncing roughly the last 90 days and pruning its local device cache after 120 days).
+        </p>
+        <p>
+          However, if you use a dedicated <strong>Bills-Only Gmail</strong> (where your primary inbox already keeps
+          the originals) and want it to stay spotless forever, you can run a tiny <strong>Google Apps Script</strong>
+          weekly to trash forwarded copies older than <strong>60–90 days</strong>. Keeping 60–90 days ensures Payday
+          still sees multiple billing cycles if you ever switch phones and re-scan.
+        </p>
+        <p><strong>Only set this up on your Bills-Only Gmail—never on your primary email account.</strong></p>
+
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>Google Apps Script · Bills-Only Gmail Auto-Cleanup (75 days)</span>
+            <button type="button" class="copy-code-btn" data-copy-target="apps-script-code">Copy script</button>
+          </div>
+          <pre id="apps-script-code" class="code-block">function cleanupOldBillCopies() {
+  // Keeps 75 days of statements &amp; receipts so re-scans still see 2+ billing cycles.
+  // Run ONLY on a dedicated Bills-Only forwarding Gmail account.
+  var threads = GmailApp.search('older_than:75d', 0, 100);
+  if (threads.length &gt; 0) {
+    GmailApp.moveThreadsToTrash(threads);
+  }
+}</pre>
+        </div>
+
+        <ol class="step-list">
+          <li>Sign into <a href="https://script.google.com/" target="_blank" rel="noopener">script.google.com</a> using your <strong>Bills-Only Gmail</strong> account and click <strong>New project</strong>.</li>
+          <li>Paste the script above and click <strong>Save</strong>.</li>
+          <li>Click the <strong>Triggers</strong> (clock icon) in the left sidebar → <strong>Add Trigger</strong> → choose <code>cleanupOldBillCopies</code> → <strong>Time-driven</strong> → <strong>Week timer</strong>.</li>
+        </ol>
+      </details>
+
+      <h2>Step 3: Pick Your Pay Schedule &amp; Scan Your Bills</h2>
+      <ol class="step-list">
+        <li>Choose how often you get paid (<strong>Weekly</strong>, <strong>Every 2 weeks</strong>, <strong>Twice a month</strong>, or <strong>Monthly</strong>) and pick a recent payday.</li>
+        <li>Tap <strong>Scan for Billers</strong>. Payday finds statement and receipt emails and displays a checklist of detected billers, balances, and due days.</li>
+        <li>Check the billers you want to track. If a local utility email wasn't recognized automatically, type the amount shown on that email once—Payday learns the wording automatically for future months.</li>
+        <li>Add any fixed bills that don't send statement emails (such as rent, mortgage, HOA, or a fixed auto loan).</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span class="tnum">2026</span> Payday</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="privacy">Privacy Policy</a>
+        <a href="https://github.com/ajaydhavane/payday/releases">GitHub Releases</a>
+        <button type="button" data-open-contact="general">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact / Beta Request Modal -->
+  <div
+    id="contact-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="contact-modal-title">Get in touch</h3>
+          <p id="contact-modal-sub">Questions, missing billers, feedback, or Play Store Beta access.</p>
+        </div>
+        <button id="contact-modal-close" class="modal-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+
+      <form id="contact-form">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <div class="form-group">
+          <label for="contact-topic">Topic</label>
+          <select id="contact-topic" name="topic" class="form-select">
+            <option value="General Question / Feedback">General question or feedback</option>
+            <option value="Play Store Closed Beta Invite">Request Play Store Beta invite</option>
+            <option value="Bug Report / Missing Biller">Bug report or missing biller</option>
+            <option value="Privacy Inquiry">Privacy inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email">Your Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            class="form-textarea"
+            placeholder="Tell us what's on your mind..."
+            required
+          ></textarea>
+        </div>
+
+        <button id="contact-submit" type="submit" class="btn btn-primary" style="width: 100%;">
+          Send Message
+        </button>
+
+        <div id="contact-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="modal-footer-email">
+        <span>Or email directly: <code>paydayapp.support@gmail.com</code></span>
+        <button type="button" class="copy-email-btn" data-copy-text="paydayapp.support@gmail.com">Copy email</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=c3c400c" defer></script>
+</body>
+</html>

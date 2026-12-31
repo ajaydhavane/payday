@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Payday app icon">
+  <defs>
+    <linearGradient id="payday-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4D065C" />
+      <stop offset="55%" stop-color="#650975" />
+      <stop offset="100%" stop-color="#7B168E" />
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#payday-bg)" />
+  <path fill="#F3E8F6" d="M34,30h40c3.3,0 6,2.7 6,6v36c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V36C28,32.7 30.7,30 34,30z" />
+  <path fill="#4D065C" d="M34,42h40v28H34z" />
+  <path fill="#6CD49B" d="M48,57l-6,-6l3,-3l3,3l9,-9l3,3z" />
+</svg>
